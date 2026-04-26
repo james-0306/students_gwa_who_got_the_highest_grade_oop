@@ -6,11 +6,12 @@ class StudentGrades:
     def read_file(self):
         with open(self.file_name, "r") as file:
             for line in file:
-                name, gwa = line.split()
-                self.students.append((name, float(gwa)))
+                parts = line.split()
+                if len(parts) == 2:
+                    name,gwa = parts
+                    self.students.append((name, float(gwa)))
 
-    
-
-
-
+    def highest_gwa(self):
+        if not self.students:
+            return None
 
